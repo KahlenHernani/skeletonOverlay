@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python -m pip install --upgrade pip)",
+      "PowerShell(python -m pip install mediapipe opencv-python)",
+      "PowerShell(python -c \"import cv2, mediapipe as mp; print\\('cv2', cv2.__version__\\); print\\('mediapipe', mp.__version__\\); print\\('pose ok', bool\\(mp.solutions.pose\\)\\)\")",
+      "PowerShell(python -c \"import mediapipe.python.solutions.pose as pose; print\\('ok', pose\\)\")",
+      "PowerShell(python -c \"import mediapipe, os; print\\(os.path.dirname\\(mediapipe.__file__\\)\\); print\\(os.listdir\\(os.path.dirname\\(mediapipe.__file__\\)\\)\\)\")",
+      "PowerShell(python -c \"from mediapipe.tasks.python.vision import PoseLandmarker, PoseLandmarkerOptions, RunningMode; from mediapipe.tasks.python.core.base_options import BaseOptions; print\\('tasks pose ok'\\)\")",
+      "PowerShell($dir = \"c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\models\"; New-Item -ItemType Directory -Force $dir | Out-Null; $url = \"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task\"; Invoke-WebRequest -Uri $url -OutFile \"$dir\\\\pose_landmarker_full.task\"; Get-Item \"$dir\\\\pose_landmarker_full.task\" | Select-Object Name, Length)",
+      "PowerShell(python -c \"import main, cv2; main.process_video\\(r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\videos\\\\Backward Fall #1.MOV', r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\output\\\\_smoketest.mp4'\\)\")",
+      "PowerShell(python -c \"import cv2; c=cv2.VideoCapture\\(r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\output\\\\_smoketest.mp4'\\); c.set\\(cv2.CAP_PROP_POS_FRAMES,60\\); ok,f=c.read\\(\\); cv2.imwrite\\(r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\output\\\\_frame.png', f\\); print\\('ok',ok,f.shape\\)\")",
+      "PowerShell(python -c \"import cv2; c=cv2.VideoCapture\\(r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\output\\\\_smoketest.mp4'\\); [c.read\\(\\) for _ in range\\(59\\)]; ok,f=c.read\\(\\); cv2.imwrite\\(r'c:\\\\Users\\\\kahle\\\\OneDrive\\\\Desktop\\\\Progjects\\\\skeletonOverlay\\\\output\\\\_frame.png', f\\); print\\('ok',ok\\)\")"
+    ]
+  }
+}
